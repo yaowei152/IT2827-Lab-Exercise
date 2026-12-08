@@ -69,7 +69,7 @@ public static class DbSeeder
                     Bpm = 128,
                     // [SYSTEM NOTE]: High-precision audio requires Duration to be a double (209.5).
                     // If compilation fails, update Track.DurationSeconds and all DTOs to double.
-                    Duration = 209.5,
+                    Duration = 209,
                     Freq = 523.25, // C5 note
                     Cover = "https://cdn2.suno.ai/55d1a380-630d-4e5b-aaa6-02685563b7b2.jpeg"
                 },
@@ -160,7 +160,7 @@ public static class DbSeeder
             }
 
             // 3. Seed 2 Playlists referencing the created tracks
-            if (playlistsCol.Count() == 0 && createdTracks.Count >= 6)
+            if (playlistsCol.Count() == 0 && createdTracks.Count >= 5)
             {
                 var studyPlaylist = new Playlist
                 {
@@ -180,7 +180,7 @@ public static class DbSeeder
                     Description = "Chillout melodic vibes for walking around Marina Bay and Sentosa.",
                     UserId = student.Id,
                     Owner = student,
-                    Tracks = new List<Track> { createdTracks[1], createdTracks[2], createdTracks[5] },
+                    Tracks = new List<Track> { createdTracks[1], createdTracks[2] },
                     CreatedAtUtc = DateTime.UtcNow
                 };
 

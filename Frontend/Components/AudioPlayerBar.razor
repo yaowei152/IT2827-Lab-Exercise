@@ -197,7 +197,7 @@
     {
         if (isJsInitialized)
         {
-            await JSRuntime.InvokeVoidAsync("audioInterop.prefetchTrack", streamUrl);
+            await JSRuntime.InvokeVoidAsync("audioInterop.prefetchTrack", $"http://localhost:5100{streamUrl}");
         }
     }
 

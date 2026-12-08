@@ -35,7 +35,7 @@ public class TracksController : ControllerBase
     [OutputCache(PolicyName = "CatalogCache")]
     public async Task<ActionResult<IReadOnlyList<TrackResponseDto>>> GetAll(CancellationToken ct)
     {
-        var tracks = await _trackService.GetAllTracksAsync(ct);
+        var tracks = await _trackService.FetchAllTracksAsync(ct);
         return Ok(tracks);
     }
 
@@ -57,8 +57,8 @@ public class TracksController : ControllerBase
     /// Streams audio bytes for the requested track supporting HTTP 206 Partial Content.
     /// Enables timeline seeking and fast scrubbing in HTML5 audio players.
     /// </summary>
-    [HttpGet("{id}/play")]
-    [HttpHead("{id}/play")]
+    [HttpGet("{id}/stream")]
+    [HttpHead("{id}/stream")]
     public async Task<IActionResult> StreamAudio(string id, CancellationToken ct)
     {
         // [EDUCATIONAL NOTE - Lab 8 S2]:
@@ -75,7 +75,7 @@ public class TracksController : ControllerBase
         Response.Headers.CacheControl = "public, max-age=86400";
         Response.Headers.ETag = $"\"{id}-{fileLength}\"";
 
-        return File(fileStream, contentType, fileName, enableRangeProcessing: false);
+        return File(fileStream, contentType, fileName, enableRangeProcessing: true);
     }
 
     /// <summary>
